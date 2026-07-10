@@ -1,0 +1,720 @@
+/* ================================================
+   EXPENSE & BUDGET VISUALIZER — style.css
+
+   Table of Contents:
+   1.  CSS Variables (color themes)
+   2.  Reset & Base
+   3.  Layout (top bar, container, footer)
+   4.  Cards
+   5.  Balance Card
+   6.  Form Styles
+   7.  Transaction List
+   8.  Chart Section
+   9.  Highlight Limit Row
+   10. Sort Controls
+   11. Bottom Grid (list + chart side by side)
+   12. Dark Mode
+   13. Responsive (mobile)
+   ================================================ */
+
+
+/* ================================================
+   1. CSS VARIABLES
+   Named values reused throughout — swapping these
+   is all it takes to change the whole theme.
+   ================================================ */
+:root {
+  --bg-page:        #f0f2f5;
+  --bg-card:        #ffffff;
+  --bg-input:       #f7f8fa;
+  --border:         #e2e6ea;
+
+  --text-primary:   #1a1a2e;
+  --text-secondary: #6c757d;
+  --text-muted:     #adb5bd;
+
+  --accent:         #4f46e5;
+  --accent-hover:   #4338ca;
+  --accent-light:   #eef2ff;
+
+  --danger:         #ef4444;
+  --danger-light:   #fef2f2;
+  --warning:        #f59e0b;
+  --warning-light:  #fffbeb;
+
+  --cat-food:       #f97316;
+  --cat-transport:  #3b82f6;
+  --cat-fun:        #a855f7;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+
+
+/* ================================================
+   2. RESET & BASE
+   ================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+
+/* ================================================
+   3. LAYOUT
+   ================================================ */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* center the title */
+  padding: 14px 20px;
+  background-color: #f1f1f1;  /* plain light gray */
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease;
+}
+
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111111;             /* near-black, no accent color */
+  letter-spacing: 0;
+}
+
+/* Keep the toggle button absolutely positioned so it doesn't
+   push the centered title off-center */
+.top-bar .btn-icon {
+  position: absolute;
+  right: 20px;
+}
+
+/* Round icon button for the theme toggle */
+.btn-icon {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn-icon:hover {
+  background-color: var(--accent-light);
+  border-color: var(--accent);
+}
+
+/* Centered column, max width for readability */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-card);
+  transition: background-color 0.3s ease;
+}
+
+
+/* ================================================
+   4. CARDS
+   ================================================ */
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+
+/* ================================================
+   5. BALANCE CARD
+   ================================================ */
+.balance-card {
+  text-align: center;
+  background-color: var(--bg-card);   /* white */
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+}
+
+.balance-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.balance-amount {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #2196F3;
+}
+
+/* Utility class — JS adds/removes this to show/hide elements */
+.hidden {
+  display: none !important;
+}
+
+
+/* ================================================
+   6. FORM STYLES
+   ================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  background-color: var(--bg-card);
+}
+
+/* Red border on invalid fields */
+.form-group input.invalid,
+.form-group select.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.error-msg {
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #2196F3;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 4px;
+}
+.btn-primary:hover  { background-color: #1976D2; }
+.btn-primary:active { transform: scale(0.98); }
+
+
+/* ================================================
+   7. TRANSACTION LIST
+   ================================================ */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.list-header .section-title { margin-bottom: 0; }
+
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0;
+}
+
+/* Scrollbar (Chrome/Edge/Safari) */
+.transaction-list::-webkit-scrollbar       { width: 5px; }
+.transaction-list::-webkit-scrollbar-track { background: transparent; }
+.transaction-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Each transaction row */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--bg-card);
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease;
+  animation: slideIn 0.25s ease;
+}
+
+/* Remove border-bottom from last item */
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+/* Highlight: over-budget category */
+.transaction-item.over-limit {
+  border-left: 4px solid var(--warning);
+  background-color: var(--warning-light);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Small colored dot showing the category */
+.item-category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.dot-Food      { background-color: var(--cat-food); }
+.dot-Transport { background-color: var(--cat-transport); }
+.dot-Fun       { background-color: var(--cat-fun); }
+
+/* Left section: name on top, badge + amount below */
+.item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Second line: badge pill + amount side by side */
+.item-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Category badge pill */
+.item-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-Food      { background-color: #fff3e8; color: var(--cat-food); }
+.badge-Transport { background-color: #eff6ff; color: var(--cat-transport); }
+.badge-Fun       { background-color: #faf5ff; color: var(--cat-fun); }
+
+.item-amount {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Solid red Delete button */
+.btn-delete {
+  background-color: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 5px 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-delete:hover  { background-color: #dc2626; }
+.btn-delete:active { transform: scale(0.96); }
+
+
+/* ================================================
+   8. CHART SECTION
+   ================================================ */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fixed square container forces a perfect circle.
+   Chart.js sizes the canvas to fill this box. */
+.chart-canvas-box {
+  width: 260px;
+  height: 260px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#spending-chart {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-empty {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .chart-canvas-box { width: 200px; height: 200px; }
+}
+
+
+/* ================================================
+   9. MONTHLY BUDGET CARD
+   ================================================ */
+
+/* Three budget input rows inside the budget card */
+.budget-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* One row: [dot + label] [Rp input] */
+.budget-input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.budget-cat-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 90px;
+}
+
+/* Small colored circle next to category name */
+.budget-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Rp prefix + number input — shared with old limit row */
+.limit-input-group {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  overflow: hidden;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+.limit-input-group:focus-within {
+  border-color: var(--accent);
+}
+
+.limit-prefix {
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-input);
+  border-right: 1px solid var(--border);
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+.limit-input-group input {
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  width: 130px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  transition: background-color 0.3s;
+}
+
+/* ---- Budget tracker: spending vs limit rows ---- */
+.budget-tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Only shown when at least one budget is set — JS toggles .hidden */
+}
+
+/* One tracker row per category that has a budget set */
+.tracker-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tracker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.tracker-cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* "Rp X / Rp Y" spending text — turns red when over budget */
+.tracker-amounts {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.tracker-amounts.over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Progress bar track */
+.tracker-bar-wrap {
+  height: 7px;
+  background-color: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Progress bar fill — JS sets width % and color inline */
+.tracker-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease, background-color 0.3s;
+}
+
+/* "Over budget" badge shown when spending exceeds limit */
+.tracker-over-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--danger);
+  background-color: var(--danger-light);
+  border-radius: 20px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+/* Hint text when no budgets are set yet */
+.budget-empty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 0;
+}
+
+
+/* ================================================
+   10. SORT CONTROLS
+   ================================================ */
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.sort-controls select {
+  padding: 5px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+.sort-controls select:focus { border-color: var(--accent); }
+
+
+/* ================================================
+   11. BOTTOM GRID — list and chart side by side
+   On desktop: two equal columns.
+   On mobile: stacked vertically (see section 12).
+   ================================================ */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;   /* cards don't stretch to match each other's height */
+}
+
+
+/* ================================================
+   12. DARK MODE
+   Adding class="dark" to <body> swaps the variables.
+   Every rule that uses a variable automatically updates.
+   ================================================ */
+body.dark {
+  --bg-page:      #0f0f1a;
+  --bg-card:      #1a1a2e;
+  --bg-input:     #16213e;
+  --border:       #2d2d4e;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  --accent-light:  #1e1b4b;
+  --danger-light:  #2d1b1b;
+  --warning-light: #2d2413;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+body.dark .balance-card {
+  background-color: var(--bg-card);   /* stays as dark card color */
+  border-color: var(--border);
+}
+
+/* Dark mode header: slightly darker gray, title stays light */
+body.dark .top-bar {
+  background-color: #1e1e2e;
+}
+body.dark .app-title {
+  color: #e2e8f0;
+}
+
+body.dark .badge-Food      { background-color: rgba(249,115,22,0.15); }
+body.dark .badge-Transport { background-color: rgba(59,130,246,0.15); }
+body.dark .badge-Fun       { background-color: rgba(168,85,247,0.15); }
+
+body.dark .transaction-item.over-limit {
+  background-color: rgba(245,158,11,0.08);
+}
+
+body.dark .badge-Food      { background-color: rgba(249,115,22,0.15); }
+body.dark .badge-Transport { background-color: rgba(59,130,246,0.15); }
+body.dark .badge-Fun       { background-color: rgba(168,85,247,0.15); }
+
+body.dark .limit-input-group {
+  background-color: var(--bg-input);
+}
+body.dark .limit-input-group input {
+  background-color: var(--bg-input);
+}
+body.dark .tracker-over-badge {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+
+/* ================================================
+   13. RESPONSIVE — stack on mobile
+   Below 640px the side-by-side grid becomes a
+   single column so both cards fit the screen.
+   ================================================ */
+@media (max-width: 640px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-title        { font-size: 1.1rem; }
+  .container        { padding: 14px 12px 32px; gap: 14px; }
+  .card             { padding: 18px 16px; }
+  .balance-amount   { font-size: 2rem; }
+
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #spending-chart { max-width: 200px; }
+}

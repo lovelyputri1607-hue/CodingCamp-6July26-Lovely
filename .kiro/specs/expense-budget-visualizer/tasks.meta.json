@@ -1,0 +1,252 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project files and base HTML structure": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657039587
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657061745
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657718160
+      }
+    ],
+    "2.1 Add CSS custom properties and base styles": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657042184
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657062581
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657718916
+      }
+    ],
+    "2.2 Add responsive two-column grid and mobile breakpoint": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657044130
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657727454
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657856868
+      }
+    ],
+    "2.3 Add component-level styles": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657044388
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657728566
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657857231
+      }
+    ],
+    "3.1 Define KEYS constants and all storage functions": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657044586
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657729984
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657857755
+      }
+    ],
+    "4.1 Implement `formatRupiah`, `parseRupiah`, and `showErrorToast`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657044804
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657865340
+      }
+    ],
+    "4.3 Implement `validateForm`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045061
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657866009
+      }
+    ],
+    "4.6 Implement `getCurrentWeekRange` and `isInCurrentWeek`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045270
+      },
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657866795
+      }
+    ],
+    "5. Implement state object, init function, and renderAll skeleton": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045456
+      }
+    ],
+    "6.1 Implement `renderBalance()`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045630
+      }
+    ],
+    "7.1 Implement `sortTransactions(arr, order)` helper": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045812
+      }
+    ],
+    "7.4 Implement `renderTransactionList()`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657045996
+      }
+    ],
+    "7.5 Implement `handleFormSubmit` and form validation display": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657046262
+      }
+    ],
+    "7.6 Implement `handleDeleteClick` (event delegation)": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657046525
+      }
+    ],
+    "8. Checkpoint — Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657046759
+      }
+    ],
+    "9.1 Implement `getCategoryTotals(transactions)` helper": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657046925
+      }
+    ],
+    "9.4 Implement `renderChart()`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657047093
+      }
+    ],
+    "10.1 Implement `handleThemeToggle` and apply theme on init": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657047295
+      }
+    ],
+    "11.1 Implement `handleSortChange` and populate sort dropdown": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657047492
+      }
+    ],
+    "12.1 Implement `renderBudgetWarnings()`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657047778
+      }
+    ],
+    "12.3 Implement `handleBudgetInput` with real-time formatting and keystroke filtering": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657047945
+      }
+    ],
+    "13.1 Set up fast-check test environment": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657048157
+      }
+    ],
+    "13.2 Implement all 16 property-based tests (P1–P16)": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657048346
+      }
+    ],
+    "14. Final checkpoint — Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657048583
+      }
+    ],
+    "2. Implement CSS variables, layout, and dark mode styles": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657857584
+      }
+    ],
+    "3. Implement storage layer in `js/app.js`": [
+      {
+        "executionId": "410f09db-df7d-4989-a94c-df8238c3ba49",
+        "chatSessionId": "sess_440880bb-f7ec-4438-9f53-30436bc60529",
+        "timestamp": 1783657857937
+      }
+    ]
+  }
+}
